@@ -1,8 +1,8 @@
-// Set to a local date-time string (for example, "2026-11-27T10:30:00") to test.
+// Set a KST date-time string (for example, "2026-11-27T10:30:00+09:00") to test.
 const TEST_NOW = null;
 
-const startTime = new Date(2026, 10, 27, 10, 0, 0);
-const endTime = new Date(2026, 10, 27, 15, 0, 0);
+const startTime = new Date("2026-11-27T10:00:00+09:00");
+const endTime = new Date("2026-11-27T15:00:00+09:00");
 const schedule = [
   { start: "10:00", end: "10:20", title: "개회(학생자치회 진행)", place: "체육관 2층 대강당(마소홀)" },
   { start: "10:20", end: "12:20", title: "1차 부스 운영", place: "4개 부스" },
@@ -52,7 +52,15 @@ function setCountdown(now) {
 }
 
 function getCurrentEvent(now) {
-  const currentMinutes = now.getHours() * 60 + now.getMinutes();
+  const timeParts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Seoul",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(now);
+  const hour = Number(timeParts.find(({ type }) => type === "hour").value);
+  const minute = Number(timeParts.find(({ type }) => type === "minute").value);
+  const currentMinutes = hour * 60 + minute;
 
   return schedule.find(({ start, end }) => {
     const [startHour, startMinute] = start.split(":").map(Number);
@@ -64,12 +72,7 @@ function getCurrentEvent(now) {
 }
 
 function setCurrentEvent(now) {
-  const isFestivalDate =
-    now.getFullYear() === 2026 &&
-    now.getMonth() === 10 &&
-    now.getDate() === 27;
-
-  if (!isFestivalDate || now < startTime || now >= endTime) {
+  if (now < startTime || now >= endTime) {
     eventBanner.hidden = true;
     return;
   }

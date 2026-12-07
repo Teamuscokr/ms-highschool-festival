@@ -234,6 +234,10 @@ h1 span {
   font-variant-numeric: tabular-nums;
 }
 
+.countdown[hidden] {
+  display: none;
+}
+
 .time-unit {
   display: flex;
   align-items: baseline;
