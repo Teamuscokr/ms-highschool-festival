@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#172554">
+    <meta name="description" content="2026 마소 학교 축제 안내">
+    <title>2026 마소 학교 축제</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="2026 마소 학교 축제 홈">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>마소 축제 <span class="brand-year">2026</span></span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="메뉴 열기"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="primary-navigation" id="primary-navigation" aria-label="주요 메뉴">
+        <ul>
+          <li><a class="nav-link is-current" href="#home" aria-current="page">홈</a></li>
+          <li><button class="nav-link" type="button">시간표</button></li>
+          <li><button class="nav-link" type="button">부스 안내</button></li>
+          <li><button class="nav-link" type="button">회차 시간표</button></li>
+          <li><button class="nav-link" type="button">오시는 길</button></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="home">
+      <section class="hero" aria-labelledby="festival-title">
+        <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow"><span aria-hidden="true">✦</span> 함께 만드는 우리들의 하루</p>
+          <h1 id="festival-title">2026 마소<br><span>학교 축제</span></h1>
+          <p class="event-date">2026. 11. 27.(금) 10:00~15:00</p>
+
+          <div class="countdown-panel">
+            <p class="countdown-label" id="countdown-status">축제 시작까지</p>
+            <div class="countdown" id="countdown" role="timer" aria-label="축제 시작까지 남은 시간">
+              <div class="time-unit"><span id="days">000</span><span>일</span></div>
+              <span class="time-colon" aria-hidden="true">:</span>
+              <div class="time-unit"><span id="hours">00</span><span>시</span></div>
+              <span class="time-colon" aria-hidden="true">:</span>
+              <div class="time-unit"><span id="minutes">00</span><span>분</span></div>
+              <span class="time-colon" aria-hidden="true">:</span>
+              <div class="time-unit"><span id="seconds">00</span><span>초</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-sticker" aria-hidden="true">
+          <span>즐거움</span>
+          <span>가득!</span>
+        </div>
+      </section>
+
+      <section class="now-section" id="now-section" aria-label="지금 진행 중인 행사" hidden>
+        <span class="live-dot" aria-hidden="true"></span>
+        <p id="now-event"></p>
+      </section>
+
+      <section class="shortcuts-section" aria-labelledby="shortcuts-title">
+        <div class="section-heading">
+          <p class="section-kicker">FESTIVAL GUIDE</p>
+          <h2 id="shortcuts-title">축제 바로가기</h2>
+        </div>
+        <div class="shortcut-grid">
+          <button class="shortcut-card" type="button">
+            <span class="shortcut-icon icon-schedule" aria-hidden="true">01</span>
+            <span class="shortcut-title">시간표</span>
+            <span class="shortcut-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="shortcut-card" type="button">
+            <span class="shortcut-icon icon-booth" aria-hidden="true">02</span>
+            <span class="shortcut-title">부스 안내</span>
+            <span class="shortcut-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="shortcut-card" type="button">
+            <span class="shortcut-icon icon-round" aria-hidden="true">03</span>
+            <span class="shortcut-title">회차 시간표</span>
+            <span class="shortcut-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="shortcut-card" type="button">
+            <span class="shortcut-icon icon-directions" aria-hidden="true">04</span>
+            <span class="shortcut-title">오시는 길</span>
+            <span class="shortcut-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="apply-section" aria-label="체험 신청">
+        <p>축제의 즐거운 순간을 직접 경험해 보세요.</p>
+        <button class="apply-button" type="button">체험 신청하기 <span aria-hidden="true">→</span></button>
+      </section>
+    </main>
+
+    <div class="notice-toast" id="notice-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
